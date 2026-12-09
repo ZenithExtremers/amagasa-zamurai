@@ -1,0 +1,47 @@
+@font-face{font-family:Yuji;src:url(../fonts/yuji.woff2) format("woff2");unicode-range:U+2000-FFFF}
+:root{--ink:#17171a;--red:#d8262c;--pap:#ebe6da;--g:#5d5c5c}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+[hidden]{display:none!important}
+html,body{position:fixed;inset:0;overflow:hidden;background:var(--ink);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP",sans-serif;overscroll-behavior:none;touch-action:none}
+#app{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden}
+#cv{position:absolute;display:block}
+#safe{position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#pad{position:absolute;inset:0;touch-action:none}
+.st,.kn,.bt{position:absolute;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.st{border:3px solid rgba(235,230,218,.6);background:rgba(23,23,26,.3)}
+.kn{background:var(--pap);border:3px solid var(--ink);opacity:.75}
+.bt{display:grid;place-items:center;border:3px solid var(--pap);background:var(--ink);font-family:Yuji,"Hiragino Mincho ProN","Noto Serif JP",serif;color:var(--pap);opacity:.6;white-space:nowrap}
+.bt.k{background:var(--c,var(--red));color:#fff}.bt.on{opacity:1;transform:translate(-50%,-50%) scale(.92)}.bt.off{opacity:.35}
+#pause{position:absolute;width:48px;height:48px;border:0;background:none;display:grid;place-items:center}
+#pause i{width:17px;height:19px;border:solid var(--ink);border-width:0 6px;filter:drop-shadow(0 0 1px var(--pap)) drop-shadow(0 0 1px var(--pap))}
+#panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:10px calc(18px + var(--sr,0px)) calc(10px + var(--sb,0px)) calc(18px + var(--sl,0px));touch-action:none}
+#panel:empty{display:none}
+#panel.dim{background:rgba(235,230,218,.93)}
+#panel.title{align-items:flex-start;padding-left:calc(36px + var(--sl,0px))}
+h1{font:400 min(27vh,112px)/1.05 Yuji,"Hiragino Mincho ProN","Noto Serif JP",serif;-webkit-text-stroke:10px var(--pap);paint-order:stroke fill;letter-spacing:-.02em;white-space:nowrap}
+.port h1{font-size:min(27vw,112px)}
+h1 b{font-weight:400;color:var(--red)}
+h2{font:400 28px/1.2 Yuji,"Hiragino Mincho ProN","Noto Serif JP",serif}
+p{font-size:14px;line-height:1.6;font-weight:600}
+.title p{text-shadow:0 0 3px var(--pap),0 0 3px var(--pap),0 0 6px var(--pap)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:inherit;align-items:center}
+button.b{min-height:48px;padding:0 22px;border:2px solid var(--ink);border-radius:4px;background:var(--pap);color:var(--ink);font:19px Yuji,"Hiragino Mincho ProN","Noto Serif JP",serif;cursor:pointer;white-space:nowrap}
+button.b.r{background:var(--red);color:#fff}button.b.k{background:var(--ink);color:var(--pap)}
+button.b.s{min-height:44px;font-size:16px;padding:0 15px}
+button:disabled{opacity:.4}button:active{transform:scale(.97)}button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.kasa{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;width:100%;max-width:760px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.grid button{position:relative;aspect-ratio:1;border:2px solid transparent;border-radius:4px;background:rgba(23,23,26,.07);padding:0;display:grid;place-items:center;min-width:0;cursor:pointer;font:22px Yuji,"Hiragino Mincho ProN","Noto Serif JP",serif;color:var(--g)}
+.grid button[aria-pressed=true]{border-color:var(--ink);background:#fbf7ee}
+.grid canvas{width:88%;height:88%;pointer-events:none}
+.grid i{position:absolute;left:3px;top:2px;font:400 13px/1.3 Yuji,"Hiragino Mincho ProN","Noto Serif JP",serif;background:var(--ink);color:var(--pap);padding:0 5px;border-radius:2px}
+.info{display:flex;flex-direction:column;gap:7px;min-width:0}
+.info h2 small{font-size:16px;margin-left:8px}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;font-size:13px;font-weight:700}
+.info dd{height:8px;background:rgba(23,23,26,.14)}.info dd i{display:block;height:100%;background:var(--ink)}
+.help{width:100%;max-width:680px;max-height:70%;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;font-size:14px}
+.help dl{display:grid;grid-template-columns:auto 1fr;gap:0 18px;line-height:1.55}.help dt{font:400 17px/1.4 Yuji,"Hiragino Mincho ProN","Noto Serif JP",serif;padding:5px 0;white-space:nowrap}.help dd{padding:5px 0}
+.big{font:400 58px/1 Yuji,"Hiragino Mincho ProN","Noto Serif JP",serif;color:var(--red)}
+.stats{display:flex;gap:24px;font-size:13px;font-weight:700}.stats b{display:block;font:400 24px Yuji,"Hiragino Mincho ProN","Noto Serif JP",serif}
+.bar{display:flex;width:100%;max-width:760px;justify-content:space-between;align-items:center;gap:10px}.mon{font:400 20px Yuji,"Hiragino Mincho ProN","Noto Serif JP",serif}
+.ver{position:absolute;right:calc(14px + var(--sr,0px));bottom:calc(8px + var(--sb,0px));font-size:12px;color:var(--pap)}

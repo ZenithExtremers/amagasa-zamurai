@@ -1,0 +1,18 @@
+// 難しさを見る自動プレイ。?debug を付けて開き、コンソールで await runBot(10)
+window.runBot = (n = 10, maxTown = 6, skill = .75, god = 0) => {
+  const { G, D, update, start, town } = AZ, out = []; AZ.pauseLoop(true); const shop = G.on.shop, over = G.on.over;
+  for (let r = 0; r < n; r++) {
+    G.meta = Object.assign(G.meta, { coins: 0, own: { ban: 1 }, load: ['ban', null] }); let done = 0, log = { towns: [], stuck: 0 }; G.on.shop = () => { done = 1; }; G.on.over = () => { done = 2; }; start(); let t = 0, lastX = 0, sT = 0, hp0 = 100, sink = 0, ps = '', g = 0, gT = 0;
+    while (t < 60 * 60 * 14) {
+      t++; const p = G.p, i = p.inp, f = G.foes.filter(f => !f.dead && !(f.sink > .5)).sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x))[0]; Object.assign(i, { x: 1, y: 0, a: false, o: false, s: false, j: false, w: false });
+      const threat = G.shots.find(s => !s.ally && Math.hypot(s.x - p.x, s.y - p.y + 28) < 95 && (s.x - p.x) * s.vx < 20), bolt = G.bolts.find(b => b.t < b.wait && b.t > b.wait - .4 && Math.abs(b.x - p.x) < 34);
+      if (t % 20 === 0) g = Math.random() < skill; const gapNow = !G.T.ground.some(([a, b]) => p.x > a && p.x < b), gapAhead = [14, 30].some(d => !G.T.ground.some(([a, b]) => p.x + d > a && p.x + d < b));
+      if (G.lock != null && G.boss && !G.boss.dead) { const b = G.boss, d = b.x - p.x, s = Math.sign(d) || 1; i.x = Math.abs(d) > 62 + b.F.w * .5 ? s : Math.abs(d) < 34 ? -s : 0; if (Math.abs(d) < 80 + b.F.w) { if (!i.x && p.dir !== s) i.x = s * .3; i.a = t % 6 < 3; i.y = b.F.wp[1] > 45 ? -1 : 0; if (b.y < D.GY - 40) i.j = t % 50 < 16; } if (b.guard) { i.a = false; i.s = t % 30 < 3; } if (b.warn > 0 && g) { i.o = true; i.a = false; i.y = 0; i.x = s * .3; } if (b.mark && g) { i.j = t % 40 < 20; i.o = p.vy > -60 && !p.gnd; i.a = false; i.y = 0; } }
+      else if (f && Math.abs(f.x - p.x) < 84 && Math.abs(f.y - p.y) < 70) { const s = Math.sign(f.x - p.x) || 1; i.x = p.dir === s ? 0 : s; if (f.warn > 0 && g) { i.o = true; } else { i.a = t % 6 < 3; i.y = f.F.wp[1] > 38 || f.y < p.y - 20 ? -1 : 0; } }
+      if (!i.o && threat && g) { i.o = true; i.a = false; i.x = Math.sign(threat.x - p.x) * .3; if (threat.vy > Math.abs(threat.vx)) i.y = -1; } if (bolt && g) { i.o = true; i.y = -1; i.a = false; }
+      if (gapAhead && G.lock == null && p.gnd && i.x >= 0) { i.x = 1; i.a = false; i.o = false; i.j = t % 8 < 7; } if (!p.gnd && G.lock == null) { i.j = p.vy < 0; if (gapNow || gapAhead) { i.x = 1; i.a = false; i.y = 0; i.o = p.vy > 0; } }
+      if (p.st === 'sink' && ps !== 'sink') sink++; ps = p.st; if (god) { p.hp = 100; if (t % 400 === 0) { const k = Object.keys(D.UMB)[t / 400 % 9]; G.meta.own[k] = G.meta.own[k] || 1; G.meta.load[0] = k; } if (t % 90 === 0) i.s = true; } update(); for (const k of ['stop']) if (G[k] > 0) G[k] = 0; if (Math.abs(p.x - lastX) > 60) { lastX = p.x; sT = 0; } else if (G.lock == null && ++sT > 60 * 25) { log.stuck++; p.x += 150; sT = 0; }
+      if (done === 2) break; if (done === 1) { log.towns.push([G.town, G.boss.k, Math.ceil(p.hp), Math.round((t - gT) / 60) + 's', sink, G.meta.coins]); gT = t; done = 0; sink = 0; if (G.town >= maxTown) break; p.hp = Math.min(100, p.hp + 25); while (G.meta.coins >= 30 && p.hp < 65) { G.meta.coins -= 30; p.hp += 40; } const k = G.meta.load[0], c = D.LV_COST[G.meta.own[k]]; if (c && G.meta.coins > c) { G.meta.coins -= c; G.meta.own[k]++; } town(G.town + 1); }
+    } log.dead = done === 2 ? G.town + (G.lock != null ? ' ' + G.boss.k + ' ' + Math.round(G.boss.hp / G.boss.max * 100) + '%' : ' road ' + Math.round(G.far / G.T.len * 100) + '%') : 'ok'; log.own = Object.keys(G.meta.own).length; log.kos = G.kos; out.push(log);
+  } G.on.shop = shop; G.on.over = over; return out;
+};
