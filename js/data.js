@@ -1,5 +1,5 @@
 // 数値は全部ここ。公開のたびに VERSION と sw.js の VER を上げる
-export const VERSION = '1.1.0';
+export const VERSION = '1.1.1';
 export const INK = '#17171a', PAPER = '#ebe6da', WEAK = '#ffb200', RED = '#d8262c';
 export const H = 360, GY = 264, DT = 1 / 60;
 export const P = { hp: 100, speed: 168, openSpeed: 82, g: 1150, jump: 412, vault: 590, vaultX: 235, glideX: 155, lift: 200, flip: 2.6, water: 3 };

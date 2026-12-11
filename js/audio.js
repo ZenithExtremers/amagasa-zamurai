@@ -45,3 +45,6 @@ function sched() {
     if (!T && i % 4 === 2) tone(1900, 1850, t, .03, 'square', .07, musicG); next += e; step++;
   }
 }
+// さわらなくても鳴らす：開いたらすぐ音を用意する（ホーム画面に追加したAndroidなど、許される端末ではそのまま鳴る）。
+// 鳴らせない端末では、画面のどこを最初にさわっても鳴りはじめる（スマホは「指を離したとき」しか音を許さないので pointerup・touchend も見る）
+{ const EV = ['pointerdown', 'pointerup', 'touchend', 'mousedown', 'keydown', 'click'], go = () => { if (document.hidden) return; try { unlock(); } catch { } if (ac && ac.state === 'running') EV.forEach(e => removeEventListener(e, go, true)); }; EV.forEach(e => addEventListener(e, go, { capture: true, passive: true })); go(); }
